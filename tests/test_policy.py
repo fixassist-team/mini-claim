@@ -14,12 +14,12 @@ def make_policy(**kw):
 
 
 def test_within_coverage_middle():
-    assert is_within_coverage(START, END, date(2026, 6, 15)) is True
+    assert is_within_coverage(date(2026, 6, 15), START, END) is True
 
 
 def test_outside_coverage():
-    assert is_within_coverage(START, END, date(2025, 12, 31)) is False
-    assert is_within_coverage(START, END, date(2027, 1, 1)) is False
+    assert is_within_coverage(date(2025, 12, 31), START, END) is False
+    assert is_within_coverage(date(2027, 1, 1), START, END) is False
 
 
 def test_policy_covers():

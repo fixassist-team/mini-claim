@@ -12,7 +12,7 @@ def _norm_code(code: str) -> str:
     return "".join(code.split()).upper()
 
 
-def is_within_coverage(start: date, end: date, service_date: date) -> bool:
+def is_within_coverage(service_date: date, start: date, end: date) -> bool:
     """Ngày dịch vụ nằm trong thời hạn hợp đồng: start <= service_date <= end (tính cả hai đầu)."""
     return start <= service_date <= end
 
@@ -29,7 +29,7 @@ class Policy:
 
     def covers(self, service_date: date) -> bool:
         """Hợp đồng có hiệu lực vào ngày service_date không."""
-        return is_within_coverage(self.start, self.end, service_date)
+        return is_within_coverage(service_date, self.start, self.end)
 
     def is_service_excluded(self, code: str) -> bool:
         """Mã dịch vụ có bị loại trừ không (không phân biệt hoa/thường, bỏ khoảng trắng)."""
