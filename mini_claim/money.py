@@ -18,7 +18,7 @@ def parse_amount(text: str) -> Decimal:
     s = _SUFFIX.sub("", s)
     if not _VN_NUMBER.fullmatch(s):
         raise ValueError(f"số tiền không hợp lệ: {text!r}")
-    return Decimal(s.replace(".", "").replace(",", ""))
+    return Decimal(s.replace(".", "").replace(",", "."))
 
 
 def round_vnd(amount: Decimal) -> Decimal:
