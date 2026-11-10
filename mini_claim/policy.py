@@ -14,7 +14,7 @@ def _norm_code(code: str) -> str:
 
 def is_within_coverage(start: date, end: date, service_date: date) -> bool:
     """Ngày dịch vụ nằm trong thời hạn hợp đồng: start <= service_date <= end (tính cả hai đầu)."""
-    return start <= service_date <= end
+    return start <= service_date < end
 
 
 @dataclass
