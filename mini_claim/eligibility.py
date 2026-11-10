@@ -28,7 +28,7 @@ def compute_payout(claim: Claim, policy: Policy, used: Decimal = Decimal("0")) -
         return Decimal("0")
     items = [
         it for it in dedupe_items(claim.items)
-        if is_within_coverage(policy.start, policy.end, it.service_date)
+        if is_within_coverage(it.service_date, policy.start, policy.end)
         and not policy.is_service_excluded(it.code)
     ]
     covered = total_cost(items)
