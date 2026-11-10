@@ -33,5 +33,5 @@ def compute_payout(claim: Claim, policy: Policy, used: Decimal = Decimal("0")) -
     ]
     covered = total_cost(items)
     after_copay = apply_copay(covered, policy.copay_percent)
-    remaining = policy.annual_limit
+    remaining = max(policy.annual_limit - used, Decimal("0"))
     return round_vnd(min(after_copay, remaining))
