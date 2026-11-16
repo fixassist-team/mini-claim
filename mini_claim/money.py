@@ -21,9 +21,10 @@ def parse_amount(text: str) -> Decimal:
     return Decimal(s.replace(".", "").replace(",", "."))
 
 
-def round_vnd(amount: Decimal) -> Decimal:
-    """Làm tròn đến đồng theo ROUND_HALF_UP: 12344.5 -> 12345."""
-    return Decimal(amount).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+def round_vnd(amount: Decimal, unit: int) -> Decimal:
+    """Làm tròn đến bội của `unit` đồng theo ROUND_HALF_UP: round_vnd(12344.5, 1) -> 12345, round_vnd(12344, 1000) -> 12000."""
+    u = Decimal(unit)
+    return (Decimal(amount) / u).quantize(Decimal("1"), rounding=ROUND_HALF_UP) * u
 
 
 def apply_copay(amount: Decimal, copay_percent: Decimal) -> Decimal:
@@ -33,7 +34,7 @@ def apply_copay(amount: Decimal, copay_percent: Decimal) -> Decimal:
 
 def format_vnd(amount: Decimal) -> str:
     """Định dạng tiền: 1234567 -> '1.234.567 đ', 500 -> '500 đ', 123456 -> '123.456 đ'. Làm tròn đến đồng trước."""
-    n = int(round_vnd(amount))
+    n = int(round_vnd(amount, unit=1))
     digits = str(abs(n))
     groups = []
     for i in range(len(digits), 0, -3):

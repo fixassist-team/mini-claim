@@ -55,7 +55,7 @@ def add_diagnosis(claim: Claim, code: str) -> None:
 
 def line_total(item: LineItem) -> Decimal:
     """Thành tiền một dòng: đơn giá x số lượng, làm tròn đến đồng."""
-    return round_vnd(item.amount * item.quantity)
+    return round_vnd(item.amount * item.quantity, unit=1)
 
 
 def total_cost(items: list[LineItem]) -> Decimal:

@@ -20,8 +20,9 @@ def test_parse_invalid():
 
 
 def test_round_vnd():
-    assert round_vnd(Decimal("12344.4")) == Decimal("12344")
-    assert round_vnd(Decimal("12344.6")) == Decimal("12345")
+    assert round_vnd(Decimal("12344.4"), 1) == Decimal("12344")
+    assert round_vnd(Decimal("12344.6"), 1) == Decimal("12345")
+    assert round_vnd(Decimal("12344"), 1000) == Decimal("12000")
 
 
 def test_apply_copay():
