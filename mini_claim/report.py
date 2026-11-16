@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from mini_claim.claims import Claim, total_cost
 from mini_claim.eligibility import compute_payout
-from mini_claim.eligibility import is_excluded_facility as excluded
+from mini_claim.eligibility import is_facility_excluded as excluded
 from mini_claim.money import format_vnd
 from mini_claim.policy import Policy
 
