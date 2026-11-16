@@ -46,5 +46,5 @@ def load_policy(d: dict) -> Policy:
         end=date.fromisoformat(d["end"]),
         annual_limit=parse_amount(d["annual_limit"]),
         copay_percent=Decimal(str(d.get("copay_percent", "0"))),
-        excluded_services=list(d.get("excluded_services", [])),
+        excluded_services=list(d["excluded_services"]),
     )
