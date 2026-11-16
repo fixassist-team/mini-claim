@@ -21,8 +21,8 @@ def test_line_total_single():
 
 
 def test_total_cost():
-    assert total_cost(load_claim(RAW).items) == Decimal("1550000")
-    assert total_cost([]) == Decimal("0")
+    assert total_cost(load_claim(RAW).items) == (Decimal("1550000"), 2)
+    assert total_cost([]) == (Decimal("0"), 0)
 
 
 def test_dedupe_exact_duplicate():

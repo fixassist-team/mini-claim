@@ -12,9 +12,10 @@ from mini_claim.policy import Policy
 
 def summarize(claim: Claim, policy: Policy, used: Decimal = Decimal("0")) -> dict:
     """Tóm tắt hồ sơ: mã hồ sơ, tổng chi phí, số tiền chi trả (đã định dạng), cơ sở có bị loại không."""
+    total, _ = total_cost(claim.items)
     return {
         "claim_id": claim.claim_id,
-        "total": format_vnd(total_cost(claim.items)),
+        "total": format_vnd(total),
         "payout": format_vnd(compute_payout(claim, policy, used)),
         "excluded_facility": excluded(claim.facility_id),
     }

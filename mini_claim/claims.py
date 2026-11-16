@@ -58,9 +58,9 @@ def line_total(item: LineItem) -> Decimal:
     return round_vnd(item.amount * item.quantity)
 
 
-def total_cost(items: list[LineItem]) -> Decimal:
-    """Tổng thành tiền các dòng."""
-    return sum((line_total(it) for it in items), Decimal("0"))
+def total_cost(items: list[LineItem]) -> tuple[Decimal, int]:
+    """Tổng thành tiền các dòng và số dòng: (total, n_items)."""
+    return sum((line_total(it) for it in items), Decimal("0")), len(items)
 
 
 def dedupe_items(items: list[LineItem]) -> list[LineItem]:
