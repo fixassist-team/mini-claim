@@ -23,7 +23,7 @@ def parse_amount(text: str) -> Decimal:
 
 def round_vnd(amount: Decimal) -> Decimal:
     """Làm tròn đến đồng theo ROUND_HALF_UP: 12344.5 -> 12345."""
-    return Decimal(amount).quantize(Decimal("1"))
+    return Decimal(amount).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
 
 
 def apply_copay(amount: Decimal, copay_percent: Decimal) -> Decimal:
