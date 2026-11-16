@@ -33,7 +33,8 @@ class Policy:
 
     def is_service_excluded(self, code: str) -> bool:
         """Mã dịch vụ có bị loại trừ không (không phân biệt hoa/thường, bỏ khoảng trắng)."""
-        return code in self.excluded_services
+        key = _norm_code(code)
+        return any(_norm_code(c) == key for c in self.excluded_services)
 
 
 def load_policy(d: dict) -> Policy:
