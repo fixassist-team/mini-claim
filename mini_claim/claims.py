@@ -68,7 +68,7 @@ def dedupe_items(items: list[LineItem]) -> list[LineItem]:
     seen = set()
     out = []
     for it in items:
-        key = (it.code, it.service_date, it.amount, it.quantity)
+        key = it.code
         if key not in seen:
             seen.add(key)
             out.append(it)
