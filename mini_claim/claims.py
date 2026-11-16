@@ -25,6 +25,8 @@ class Claim:
     items: list[LineItem]
     diagnoses: list[str] = field(default_factory=list)
 
+_NO_DX: list = []
+
 
 def _load_item(d: dict) -> LineItem:
     return LineItem(
@@ -43,7 +45,7 @@ def load_claim(d: dict) -> Claim:
         policy_id=d["policy_id"],
         facility_id=d["facility_id"],
         items=[_load_item(it) for it in d.get("items", [])],
-        diagnoses=list(d.get("diagnoses", [])),
+        diagnoses=d.get("diagnoses", _NO_DX),
     )
 
 
