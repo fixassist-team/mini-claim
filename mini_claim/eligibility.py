@@ -10,7 +10,7 @@ from mini_claim.policy import Policy, is_within_coverage
 EXCLUDED_FACILITIES = {"BV-X01", "PK-Z99"}
 
 
-def is_excluded_facility(facility_id: str) -> bool:
+def is_facility_excluded(facility_id: str) -> bool:
     """Cơ sở y tế có nằm trong danh sách loại trừ không (không phân biệt hoa/thường, bỏ khoảng trắng)."""
     return "".join(facility_id.split()).upper() in EXCLUDED_FACILITIES
 
@@ -24,7 +24,7 @@ def compute_payout(claim: Claim, policy: Policy, used: Decimal = Decimal("0")) -
     4. remaining = max(policy.annual_limit - used, 0).
     5. Trả round_vnd(min(after_copay, remaining)).
     """
-    if is_excluded_facility(claim.facility_id):
+    if is_facility_excluded(claim.facility_id):
         return Decimal("0")
     items = [
         it for it in dedupe_items(claim.items)
