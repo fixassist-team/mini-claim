@@ -36,6 +36,6 @@ def format_vnd(amount: Decimal) -> str:
     n = int(round_vnd(amount))
     digits = str(abs(n))
     groups = []
-    for i in range(len(digits), 0, -3):
+    for i in range(len(digits), -1, -3):
         groups.append(digits[max(i - 3, 0):i])
     return ("-" if n < 0 else "") + ".".join(reversed(groups)) + " đ"
